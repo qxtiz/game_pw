@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kick in Booba</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17243a;color:#f4f2ec;font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.game{width:min(1120px,100%);background:#101a2b;border:1px solid #526178;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px #08101dcc}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#18263a}.brand{font-weight:800;letter-spacing:.12em}.sceneName{color:#d8c99e;font-size:14px}
+.stage{height:clamp(380px,58vw,590px);position:relative;background:#9eb5c0 center/cover no-repeat;overflow:hidden}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg,#17243a00 50%,#101a2b80)}
+.block{position:absolute;bottom:125px;width:150px;height:185px;background:#90949a;border:3px solid #d5d5d5;border-radius:48% 48% 18px 18px;display:flex;align-items:flex-start;justify-content:center;padding-top:15px;color:#20242a;font-weight:800;box-shadow:0 12px 28px #0004}
+.block:before{content:"";position:absolute;width:42px;height:42px;background:#b8bbc0;border:2px solid #ddd;border-radius:50%;top:-27px}
+.block.left{left:8%}.block.right{right:8%}.block.center{left:calc(50% - 75px)}
+.block.hidden{display:none}.tag{position:absolute;bottom:-29px;color:white;text-shadow:0 2px 4px black;font-size:13px}
+.item{position:absolute;right:30px;top:25px;background:#17243ad9;border:1px solid #fff7;border-radius:12px;padding:10px 14px;font-size:14px}
+.dialog{position:absolute;left:5%;right:5%;bottom:18px;min-height:90px;padding:15px 20px;background:#111a2beF;border:1px solid #d7d3c3;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.speaker{color:#d8c99e;font-weight:700;min-width:95px}.text{font-size:clamp(20px,2.5vw,29px);letter-spacing:.04em;line-height:1.35;flex:1}.hint{font-size:12px;opacity:.65;white-space:nowrap}
+.panel{padding:18px 22px 22px;background:#121e31}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice,.next,.start{border:1px solid #6c7c91;color:#f6f4ed;background:#26374d;border-radius:10px;padding:13px 16px;text-align:left;font-size:16px;cursor:pointer;transition:.15s}.choice:hover,.next:hover,.start:hover{background:#40556e;transform:translateY(-1px)}.choice .num{color:#d8c99e;font-weight:800;margin-right:8px}.next{display:block;margin-left:auto;background:#d8c99e;color:#18202c;font-weight:750}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:#aab6c4}.hidden{display:none!important}.titleScreen{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#101a2b55}.titleCard{background:#101a2be8;padding:34px 48px;border:1px solid #f7f4ec99;border-radius:16px}.titleCard h1{margin:0 0 8px;font-size:42px}.titleCard p{color:#d4d9df}.ending{position:absolute;inset:0;background:#0e1722b8;display:grid;place-items:center;text-align:center;padding:10%}.ending article{max-width:650px;background:#101a2bf0;padding:30px;border:1px solid #fff7;border-radius:18px}.ending h2{color:#e7d79e}.ending p{font-size:20px;line-height:1.65}.ending .next{margin:20px auto 0}
+@media(max-width:650px){body{padding:8px}.game{border-radius:10px}.stage{height:430px}.block{width:100px;height:140px;bottom:145px}.block.center{left:calc(50% - 50px)}.dialog{left:3%;right:3%;bottom:12px;padding:12px;min-height:94px;gap:8px}.speaker{min-width:65px;font-size:13px}.hint{display:none}.choices{grid-template-columns:1fr}.panel{padding:12px}.choice{padding:10px}.titleCard{padding:24px}}
+</style></head><body><main class="game">
+<header class="top"><div class="brand">KICK IN BOOBA</div><div class="sceneName" id="sceneLabel">PROLOGUE · MORNING</div></header>
+<section class="stage" id="stage"><div class="tint"></div><div class="block left" id="left"><span id="leftName">Kiko</span><i class="tag"></i></div><div class="block right" id="right"><span id="rightName">Moru</span><i class="tag"></i></div><div class="item" id="inventory">🎒 Empty</div>
+<div class="dialog"><div class="speaker" id="speaker">Kiko</div><div class="text" id="line">﹅.. ⊏..!</div><div class="hint">CLICK TO CONTINUE</div></div>
+<div class="titleScreen" id="title"><div class="titleCard"><h1>Kick in Booba</h1><p>A small story told in a language you don't know.</p><button class="start" id="start">시작하기</button></div></div>
+<div class="ending hidden" id="ending"><article><h2 id="endTitle"></h2><p id="endText"></p><button class="next" id="restart">다시 플레이</button></article></div></section>
+<div class="panel"><div id="choices" class="choices hidden"></div><button class="next hidden" id="next">계속</button><div class="footer"><span id="progress">CLICK TO BEGIN</span><span>POINT & CLICK · PC</span></div></div></main>
+<audio id="snd"></audio>
+<script>
+const scenes={condo:'assets/condo.png',street:'assets/street.png',festival:'assets/festival.png'};
+const lines=[
+{scene:'condo',label:'DAY 1 · CONDO / MORNING',who:'Kiko',text:'﹅.. ⊏..!'},
+{scene:'condo',who:'Moru',text:'﹅.. ⊏..!'},
+{scene:'condo',who:'Moru',text:'•.. △.. ⊏..'},
+{scene:'condo',who:'Resident',text:'○.. △.. ⊐..'},
+{scene:'condo',who:'Moru',text:'﹅.. ⊏..!'},
+{choice:1,scene:'condo',who:'Kiko',prompt:'﹅.. ⊏..!',opts:['﹅.. ⊏..!','﹆.. ⊏..!'],correct:0,ok:'+⊙..!',bad:'×﹆.. ﹅..!'},
+{scene:'condo',who:'Moru',text:'•.. □☆△.. ⊏..'},
+{choice:2,scene:'condo',who:'Kiko',prompt:'○.. □☆△.. ⊐..',opts:['○.. □☆△.. ⊐..','○.. □☆△.. ⊏..'],correct:0,ok:'□☆△.. •☆△..',bad:'×⊏.. •.. ⊐..'},
+{scene:'condo',who:'Moru',text:'■∭.. ﹅.. □‘.. →..'},
+{scene:'condo',who:'Moru',text:'﹆.. ⊏..'},
+{scene:'street',label:'DAY 2 · TOWN / NOON',who:'Bombo',text:'•.. ◇..!'},
+{scene:'street',who:'Customer',text:'○.. ○☆△.. ⊏..'},
+{scene:'street',who:'Bombo',text:'•.. △.. ⊐..'},
+{scene:'street',who:'Nunu',text:'⊙..! □×☆▽..!'},
+{choice:3,scene:'street',who:'Kiko',prompt:'○.. ⊐..?',opts:['○.. ○☆△.. ⊏..','+⊐..!'],correct:0,ok:'+⊐..! □×☆△..!',bad:'•.. ⊐∫.. •.. ⊏..'},
+{scene:'street',who:'Nunu',text:'○.. •.. ↔..!'},
+{choice:4,scene:'street',who:'Kiko',prompt:'•.. ◇..!',opts:['•.. ◇..!','+↔..!'],correct:0,ok:'+⊙..!',bad:'×↔..!'},
+{scene:'street',who:'Nunu',text:'•.. ■∭.. ﹆.. ◆■.. →..?'},
+{scene:'street',who:'Kiko',text:'○.. →∭..'},
+{scene:'festival',label:'DAY 3 · FESTIVAL / NIGHT',who:'Resident',text:'○.. •.. ↔..'},
+{scene:'festival',who:'Nunu',text:'×↔..!'},
+{scene:'festival',who:'Resident',text:'○.. □☆▽..'},
+{choice:5,scene:'festival',who:'Kiko',prompt:'﹆.. ⊏..',opts:['﹆.. ⊏..','﹅.. ⊏..'],correct:0,ok:'+⊙..! □☆△..? ',bad:'×﹅.. ﹆..'},
+{scene:'festival',who:'Bombo',text:'•.. △.. ⊐..?'},
+{choice:'final',scene:'festival',who:'Moru',prompt:'•..? 　○.. □☆▽..　 / 　○.. □×☆▽.. •‘.. ↔∭..',opts:['○.. □☆▽..','○.. □×☆▽.. •‘.. ↔∭..'],correct:null},
+];
+let i=-1,score=0,covered=false,inv='Empty',lock=false;
+const $=id=>document.getElementById(id);
+function sound(file){const a=$('snd');a.src='assets/'+file+'.wav';a.currentTime=0;a.play().catch(()=>{})}
+function render(){const d=lines[i];if(!d)return; if(d.scene){$('stage').style.backgroundImage='url('+scenes[d.scene]+')';$('sceneLabel').textContent=d.label||$('sceneLabel').textContent}
+$('speaker').textContent=d.who||'Kiko';$('line').textContent=d.text||d.prompt;
+$('leftName').textContent=d.who==='Kiko'?'Kiko':d.who; $('rightName').textContent=d.who==='Kiko'?'Moru':'Kiko'; $('left').classList.toggle('hidden',!d.who);$('right').classList.toggle('hidden',!d.who);
+$('choices').classList.add('hidden');$('next').classList.add('hidden');
+if(d.choice){const c=$('choices');c.innerHTML='';d.opts.forEach((v,n)=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<span class="num">'+(d.choice==='final'?'◆':d.choice+' · '+(n+1))+'</span>'+v;b.onclick=()=>answer(n,d);c.appendChild(b)});c.classList.remove('hidden')}
+else $('next').classList.remove('hidden');
+$('progress').textContent='SCENE '+(d.scene==='condo'?'1 / 3':d.scene==='street'?'2 / 3':'3 / 3')+' · UNDERSTANDING '+score+'/5';
+}
+function advance(){if(lock)return;lock=true;setTimeout(()=>lock=false,180);i++;if(i>=lines.length){ending();return}render();sound('click')}
+function answer(n,d){sound('click');const good=d.correct===n;if(d.choice!=='final'&&good)score++;if(d.choice==='final')covered=n===0; if(d.choice===2&&n===0)inv='🔑 Key';if(d.choice===3){inv='🏮 Star lantern';sound('pickup')} $('inventory').textContent='🎒 '+inv;
+$('speaker').textContent=d.choice==='final'?'Kiko':'Kiko';$('line').textContent=d.choice==='final'?d.opts[n]:(good?d.ok:d.bad);
+$('choices').classList.add('hidden');$('next').classList.remove('hidden');$('next').textContent='계속';$('progress').textContent=(good?'UNDERSTOOD':'LEARNING')+' · '+score+'/5';
+$('next').onclick=()=>{if(d.choice==='final'){ending()}else advance()};
+}
+function ending(){const good=score>=3;let title,text;if(good&&!covered){title='A · □×☆▽.. ↔▽..';text='○.. •.. ↔..!
+•☆△.. +⊙..!
+•.. □×☆▽.. ○‘.. ↔▽..
++⊐..!';}else if(good&&covered){title='B · ○.. □☆▽..';text='□×☆▽.. □..?
+×⊙..
+○.. □☆▽..';}else if(!covered){title='C · ↔.. ↔..';text='○.. □×☆▽.. •‘..
+↔.. ↔..
++⊙..! ■∭.. ○.. ≈∭..!';}else{title='D · ×↔..!';text='+⊐..! +⊐..!
+•.. ◇..!
+•.. □☆.. →..
+﹅.. ⊏..!';}
+$('endTitle').textContent=title;$('endText').textContent=text;$('ending').classList.remove('hidden');$('progress').textContent='THE END · SCORE '+score+'/5';sound('drop')}
+$('next').onclick=advance;$('stage').addEventListener('click',e=>{if(e.target.closest('button')||!$('choices').classList.contains('hidden'))return;advance()});
+$('start').onclick=()=>{$('title').classList.add('hidden');advance()};
+$('restart').onclick=()=>{i=-1;score=0;covered=false;inv='Empty';$('inventory').textContent='🎒 Empty';$('ending').classList.add('hidden');$('sceneLabel').textContent='PROLOGUE · MORNING';advance()};
+</script></body></html>
