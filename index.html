@@ -30,9 +30,9 @@ body{margin:0;min-height:100vh;min-height:100dvh;padding:16px;background:#152039
 .next{display:block;margin-left:auto;background:var(--paper);font-weight:750}
 .footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;color:#aab6c4}
 .hidden{display:none!important}
-.titleScreen{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#15203944}
-.titleCard{background:var(--blue);padding:34px 48px;border:1px solid #fff9;border-radius:16px;color:var(--paper)}
-.titleCard h1{margin:0 0 8px;font-size:42px}.titleCard p{color:#e5ecf7}
+.titleScreen{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.5vw,32px);padding:8%;text-align:center;background:var(--blue);cursor:pointer}
+.titleLogo{display:block;width:min(82%,800px);height:auto;max-height:58%;object-fit:contain}
+.titleStartText{margin:0;color:var(--paper);font-size:clamp(14px,1.8vw,20px);line-height:1.5}
 .transitionScreen{position:absolute;z-index:6;inset:0;background:var(--blue);display:grid;place-items:center;text-align:center;padding:8%;cursor:pointer}.transitionCard{width:min(800px,94%);margin:auto}.transitionTitle{margin:0 0 16px;color:var(--paper);font-size:clamp(22px,3vw,34px);line-height:1.35}.transitionText{margin:0;color:var(--speaker);font-size:clamp(14px,1.8vw,20px);line-height:1.7}.transitionHint{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--paper);font-size:clamp(12px,1.4vw,16px)}.transitionHint:after{content:'⌄';display:inline-block;margin-left:12px;font:32px/0.6 system-ui,sans-serif;vertical-align:middle}
 .ending{position:absolute;z-index:5;inset:0;background:#11213be6;display:grid;place-items:center;text-align:center;padding:3%;overflow-y:auto;overscroll-behavior:contain}
 .ending article{width:min(940px,96%);max-height:98%;overflow:hidden;background:var(--blue);padding:clamp(12px,2vw,20px) clamp(16px,2.5vw,28px);border:1px solid #fff9;border-radius:14px;color:var(--paper)}
@@ -45,7 +45,7 @@ html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden}html
 </style></head><body><main class="game">
 <section class="stage" id="stage" style="background-image:url('assets/foreground.png')"><div class="stageLabel" id="sceneLabel">﹅..</div><div class="block left" id="left"><span id="leftName">키코</span><i class="tag"></i></div><div class="block right" id="right"><span id="rightName">모루</span><i class="tag"></i></div><button class="musicToggle" id="musicToggle" type="button" aria-pressed="false">♫ 음악 켜기</button>
 <div class="dialog" id="dialog"><div class="dialog-row"><div class="speaker hidden" id="speaker"></div><div class="text" id="line"></div><div class="narration hidden" id="narration"></div></div><div class="hint">눌러서 계속</div><div id="choices" class="choices hidden"></div></div>
-<div class="transitionScreen hidden" id="transitionScreen" role="button" tabindex="0" aria-label="계속"><div class="transitionCard"><h2 class="transitionTitle" id="transitionTitle"></h2><p class="transitionText" id="transitionText"></p></div><div class="transitionHint">눌러서 계속</div></div><div class="ending hidden" id="ending"><article><h2 id="endTitle"></h2><div id="endText"></div><button class="next" id="restart">다시 플레이</button></article></div></section></main>
+<div class="transitionScreen hidden" id="transitionScreen" role="button" tabindex="0" aria-label="계속"><div class="transitionCard"><h2 class="transitionTitle" id="transitionTitle"></h2><p class="transitionText" id="transitionText"></p></div><div class="transitionHint">눌러서 계속</div></div><div class="ending hidden" id="ending"><article><h2 id="endTitle"></h2><div id="endText"></div><button class="next" id="restart">다시 플레이</button></article></div><div class="titleScreen" id="titleScreen" role="button" tabindex="0" aria-label="게임 시작"><img class="titleLogo" src="assets/logo.png" alt="킥 인 부바 로고"><p class="titleStartText">클릭하면 전체화면으로 변경됩니다.</p></div></section></main>
 <audio id="snd"></audio><audio id="bgm" src="assets/background-music.m4a" loop preload="metadata"></audio>
 <script>
 const scenes={prologue:'assets/foreground.png',condo:'assets/condo.png',street:'assets/street.png',festival:'assets/festival.png'};
@@ -55,31 +55,31 @@ const lines=[
 {scene:'prologue',who:null,text:'낯선 말과 규칙들. 멀리서 들리는 웃음소리에도 키코의 가시는 긴장으로 곤두섰다.'},
 {scene:'prologue',who:'키코',text:'부바는 처음이라 긴장되네. 내가 너무 눈에 띄는 건 아닐까?'},
 {scene:'prologue',who:'키코',text:'우선 콘도로 가서 방 열쇠부터 받아야겠다. 모루에게 길을 물어보자.'},
-{scene:'condo',label:'첫째 날 · ﹅..',who:'키코',text:'…﹅.. ⊏..!',narration:'키코는 가시가 둥근 문틀에 걸린 채 몸을 돌려 겨우 안으로 들어온다.'},
-{scene:'condo',who:'모루',text:'﹅.. ⊏..!',narration:'모루는 외출하는 주민에게 웃으며 아침 인사를 건넨다.'},
-{scene:'condo',who:'모루',text:'•.. △.. ⊏..',narration:'모루가 주민에게 택배 상자를 내민다.'},
-{scene:'condo',who:'주민',text:'○.. △.. ⊐..',narration:'주민은 상자를 받아 들고 고개를 끄덕인다.'},
-{scene:'condo',who:'모루',text:'﹅.. ⊏..!',narration:'모루가 키코를 발견하고 같은 아침 인사를 건넨다.'},
-{choice:1,scene:'condo',who:'키코',prompt:'…﹅.. ⊏..!',narration:'방금 모루와 주민이 같은 인사를 주고받았다. 키코도 같은 말로 답해 본다.',opts:['﹅.. ⊏..!','﹆.. ⊏..!'],correct:0,ok:'﹅.. ⊏..!',bad:'﹆.. ⊏..!',goodNarration:'모루는 환하게 웃으며 키코의 인사를 받아 준다.',badNarration:'모루가 창밖의 밝은 햇살을 가리킨다. 밤 인사를 잘못 골랐다는 뜻인 듯하다.'},
-{scene:'condo',who:'모루',text:'•.. □☆△.. ⊏..',narration:'모루가 서랍에서 둥근 방 열쇠를 꺼내 키코에게 내민다.'},
-{choice:2,scene:'condo',who:'키코',prompt:'…○.. □☆△.. ⊐..',narration:'모루가 열쇠를 내밀고 키코가 받기를 기다린다. 앞서 택배를 받은 주민을 떠올려 보자.',opts:['○.. □☆△.. ⊐..','○.. □☆△.. ⊏..'],correct:0,ok:'○.. □☆△.. ⊐..',bad:'○.. □☆△.. ⊏..',goodNarration:'모루는 키코의 손에 열쇠를 쥐여 주며 미소 짓는다.',badNarration:'모루가 키코가 내민 뾰족한 열쇠를 밀어 두고, 둥근 열쇠를 다시 건넨다.'},
+{scene:'condo',label:'첫째 날 · ﹅..',who:'키코',text:'…﹅.. ⊏..!'},
+{scene:'condo',who:'모루',text:'﹅.. ⊏..!'},
+{scene:'condo',who:'모루',text:'•.. △.. ⊏..',narration:'모루는 이웃에게 택배 상자를 내민다.'},
+{scene:'condo',who:'주민',text:'○.. △.. ⊐..'},
+{scene:'condo',who:'모루',text:'﹅.. ⊏..!'},
+{choice:1,scene:'condo',who:'키코',prompt:'…﹅.. ⊏..!',narration:'모루는 키코를 바라보며 미소 짓는다.',opts:['﹅.. ⊏..!','﹆.. ⊏..!'],correct:0,ok:'﹅.. ⊏..!',bad:'﹆.. ⊏..!',goodNarration:'모루는 환하게 웃으며 고개를 끄덕인다.',badNarration:'모루는 창밖을 가리킨 뒤 고개를 살짝 젓는다.'},
+{scene:'condo',who:'모루',text:'•.. □☆△.. ⊏..',narration:'모루는 둥근 열쇠를 손바닥에 올려 내민다.'},
+{choice:2,scene:'condo',who:'키코',prompt:'…○.. □☆△.. ⊐..',narration:'모루가 열쇠를 내밀고 키코를 바라본다.',opts:['○.. □☆△.. ⊐..','○.. □☆△.. ⊏..'],correct:0,ok:'○.. □☆△.. ⊐..',bad:'○.. □☆△.. ⊏..',goodNarration:'모루는 키코의 손에 열쇠를 쥐여 준다.',badNarration:'모루는 뾰족한 열쇠를 내려두고 둥근 열쇠를 건넨다.'},
 {scene:'condo',who:'모루',text:'■∭.. ﹅.. □‘.. →..',narration:'모루는 내일 낮에 시내에 가 보라며 축제 이야기를 덧붙인다.'},
 {scene:'condo',who:'모루',text:'﹆.. ⊏..',narration:'저녁이 되어 방으로 올라가는 키코에게 모루가 손을 흔든다.'},
-{scene:'street',label:'둘째 날 · ﹅..',who:'봄보',text:'•.. ◇..!',narration:'봄보가 뛰어다니는 누누에게 손바닥을 보여 주며 멈추라고 한다.'},
-{scene:'street',who:'손님',text:'○.. ○☆△.. ⊏..',narration:'손님이 조약돌을 놓고 자기 물건을 먼저 건넨다.'},
-{scene:'street',who:'봄보',text:'•.. △.. ⊐..',narration:'봄보는 손님에게 빵을 건넨다.'},
-{scene:'street',who:'누누',text:'⊙..! □×☆▽..!',narration:'누누가 키코의 가시를 보고 신기해하며 손가락으로 가리킨다.'},
-{choice:3,scene:'street',who:'키코',prompt:'…○.. ⊐..?',narration:'봄보가 별등을 건네고 빈손을 내민다. 앞 손님처럼 값을 건네야 하는 상황이다.',opts:['○.. ○☆△.. ⊏..','+⊐..!'],correct:0,ok:'○.. ○☆△.. ⊏..',bad:'+⊐..!',goodNarration:'봄보가 조각을 이리저리 살펴본다. 이 동네에서 처음 보는 물건이라며 고마워한다.',badNarration:'봄보는 고맙다는 인사만 하고 떠나려는 키코를 별등 끈으로 붙잡는다. 키코는 뒤늦게 조각을 건넨다.'},
-{scene:'street',who:'누누',text:'…○.. •.. ↔..!',narration:'돌아서려는 키코에게 누누가 다가와 가시를 만져 봐도 되는지 묻는다.'},
-{choice:4,scene:'street',who:'키코',prompt:'…•.. ◇..!',narration:'누누가 팔을 벌리고 달려온다. 찢어진 천막과 누누가 멈춰 섰던 말을 떠올려 보자.',opts:['•.. ◇..!','+↔..!'],correct:0,ok:'•.. ◇..!',bad:'+↔..!',goodNarration:'키코가 조심하라고 하자 누누는 멈춰 서서 가시를 살살 만져 본다.',badNarration:'누누가 가시에 찔릴 뻔하자 봄보가 급히 아이를 떼어 놓는다.'},
-{scene:'street',who:'누누',text:'•.. ■∭.. ﹆.. ◆■.. →..?',narration:'누누가 키코를 불러 세우고 내일 밤 축제에 올 건지 묻는다.'},
+{scene:'street',label:'둘째 날 · ﹅..',who:'봄보',text:'•.. ◇..!',narration:'봄보는 뛰어다니는 누누를 손짓으로 불러 세운다.'},
+{scene:'street',who:'손님',text:'○.. ○☆△.. ⊏..',narration:'손님은 조약돌을 내려놓고 봄보에게 무언가를 건넨다.'},
+{scene:'street',who:'봄보',text:'•.. △.. ⊐..'},
+{scene:'street',who:'누누',text:'⊙..! □×☆▽..!',narration:'누누는 키코의 가시를 가리키며 해맑게 말한다.'},
+{choice:3,scene:'street',who:'키코',prompt:'…○.. ⊐..?',narration:'봄보는 별등을 건넨 뒤 빈손을 내민다.',opts:['○.. ○☆△.. ⊏..','+⊐..!'],correct:0,ok:'○.. ○☆△.. ⊏..',bad:'+⊐..!',goodNarration:'봄보는 조각을 받아 살펴본 뒤 키코에게 미소 짓는다.',badNarration:'봄보는 키코를 불러 세우고 다시 손을 내민다.'},
+{scene:'street',who:'누누',text:'…○.. •.. ↔..!',narration:'누누는 키코의 가시 쪽으로 손을 뻗으며 해맑게 웃는다.'},
+{choice:4,scene:'street',who:'키코',prompt:'…•.. ◇..!',narration:'누누는 두 팔을 벌린 채 키코에게 달려온다.',opts:['•.. ◇..!','+↔..!'],correct:0,ok:'•.. ◇..!',bad:'+↔..!',goodNarration:'누누는 멈춰 서서 가시를 살며시 만져 본다.',badNarration:'봄보가 다가와 누누의 어깨를 붙잡고 뒤로 물린다.'},
+{scene:'street',who:'누누',text:'•.. ■∭.. ﹆.. ◆■.. →..?',narration:'누누는 키코를 돌아보며 웃는다.'},
 {scene:'street',who:'키코',text:'…○.. →∭..',narration:'키코는 잠시 망설이다가 작게 고개를 끄덕인다. 누누는 반가운 듯 웃는다.'},
-{scene:'festival',label:'셋째 날 · ﹆..',who:'주민',text:'○.. •.. ↔..',narration:'주민들이 서로 별등 끈을 묶으며 연결되어 있다고 말한다.'},
-{scene:'festival',who:'누누',text:'×↔..!',narration:'누누의 끈이 미끄러져 풀리고, 누누는 아쉬운 표정을 짓는다.'},
-{scene:'festival',who:'주민',text:'○.. □☆▽..',narration:'주민 한 명이 별등을 들어 올리며 자신은 이곳 사람이라고 소개한다.'},
-{choice:5,scene:'festival',who:'키코',prompt:'…﹆.. ⊏..',narration:'모루가 키코를 바라보며 인사를 기다린다. 첫날 저녁에 들은 말을 떠올려 보자.',opts:['﹆.. ⊏..','﹅.. ⊏..'],correct:0,ok:'﹆.. ⊏..',bad:'﹅.. ⊏..',goodNarration:'모루는 반갑게 웃으며 열쇠를 잘 쓰고 있는지 묻는다.',badNarration:'모루가 밤하늘을 가리키며 지금은 밤이라고 알려 준다.'},
-{scene:'festival',who:'봄보',text:'•.. △.. ⊐..?',narration:'봄보가 키코의 가시에 씌울 둥근 솜 덮개를 내민다.'},
-{choice:'final',scene:'festival',who:'모루',prompt:'•..?',narration:'모두의 시선이 키코의 가시에 모인다. 키코는 덮개를 쓸지, 가시를 드러낼지 선택해야 한다.',opts:['○.. □☆▽..','○.. □×☆▽.. •‘.. ↔∭..'],correct:null,goodNarration:'키코는 덮개를 쓰고 자신도 이곳 사람이라고 말한다.',badNarration:'키코는 덮개를 내려놓고, 밖에서 왔지만 이웃과 이어지고 싶다고 말한다.'},
+{scene:'festival',label:'셋째 날 · ﹆..',who:'주민',text:'○.. •.. ↔..',narration:'주민들은 서로의 별등 끈을 묶어 하나씩 하늘로 띄운다.'},
+{scene:'festival',who:'누누',text:'×↔..!',narration:'누누의 끈이 풀리자 옆에 있던 주민이 손을 내민다.'},
+{scene:'festival',who:'주민',text:'○.. □☆▽..'},
+{choice:5,scene:'festival',who:'키코',prompt:'…﹆.. ⊏..',narration:'모루는 키코를 보며 미소 짓고 인사를 기다린다.',opts:['﹆.. ⊏..','﹅.. ⊏..'],correct:0,ok:'﹆.. ⊏..',bad:'﹅.. ⊏..',goodNarration:'모루는 반갑게 웃으며 키코의 손에 든 열쇠를 바라본다.',badNarration:'모루는 어두워진 하늘을 가리킨다.'},
+{scene:'festival',who:'봄보',text:'•.. △.. ⊐..?',narration:'봄보가 둥근 솜 덮개를 내민다.'},
+{choice:'final',scene:'festival',who:'모루',prompt:'•..?',narration:'주변의 시선이 키코에게 모인다. 봄보는 손에 든 덮개를 살짝 들어 보인다.',opts:['○.. □☆▽..','○.. □×☆▽.. •‘.. ↔∭..'],correct:null,goodNarration:'모루는 조용히 고개를 끄덕인다. 누누는 사람들 사이를 두리번거린다.',badNarration:'잠시 정적이 흐른다. 누누가 먼저 다가와 키코의 가시에 별등 끈을 묶는다.'},
 ];
 let i=-1,score=0,covered=false,inv='비어 있음',lock=false,afterAnswer=null;
 const $=id=>document.getElementById(id);
@@ -106,12 +106,12 @@ condo:'부바에 도착한 키코. 먼저 콘도 관리인 모루를 만나 방 
 street:'열쇠를 챙긴 키코는 시내로 향한다. 축제에 쓸 별등을 구하고 부바의 말과 규칙을 배워 보자.',
 festival:'저녁이 되자 광장에 사람들이 모였다. 키코도 별등을 들고 축제에 참여한다.'
 };
-function showTransition(title,description,onContinue){const screen=$('transitionScreen');$('transitionTitle').textContent=title;$('transitionText').textContent=description;screen.classList.remove('hidden');screen.onclick=()=>{screen.classList.add('hidden');screen.onclick=null;enterFullscreen();startMusic();onContinue()};screen.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();screen.click()}}}
+function showTransition(title,description,onContinue){const screen=$('transitionScreen');$('transitionTitle').textContent=title;$('transitionText').textContent=description;screen.classList.remove('hidden');screen.onclick=()=>{screen.classList.add('hidden');screen.onclick=null;enterFullscreen();startMusic();sound('Inventory_Toggle');onContinue()};screen.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();screen.click()}}}
 function advance(){if(lock)return;lock=true;setTimeout(()=>lock=false,180);
 const nextIndex=i+1,next=lines[nextIndex],current=lines[i];
 if(next&&next.scene!=='prologue'&&current&&current.scene!==next.scene){showTransition(next.label,transitionDescriptions[next.scene]||'',()=>{i=nextIndex;render();sound('click')});return}
-i=nextIndex;if(i>=lines.length){ending();return}render();sound('click')}
-function answer(n,d){sound('click');const good=d.correct===n;if(d.choice!=='final'&&good)score++;if(d.choice==='final')covered=n===0; 
+i=nextIndex;if(i>=lines.length){ending();return}render();sound('UI_Click')}
+function answer(n,d){sound('UI_Click');const good=d.correct===n;if(d.choice!=='final'&&good)score++;if(d.choice===2)sound('Inventory_Metal_PickUp');if(d.choice===3)sound('Inventory_Wood_Drop');if(d.choice==='final')covered=n===0;
 $('speaker').textContent='키코';$('speaker').classList.remove('hidden');const responseNarration=d.choice==='final'?(n===0?d.goodNarration:d.badNarration):(good?d.goodNarration:d.badNarration);$('narration').textContent=responseNarration;$('narration').classList.toggle('hidden',!responseNarration);typeLine('… '+(d.choice==='final'?d.opts[n]:(good?d.ok:d.bad)));
 $('choices').classList.add('hidden');$('stage').classList.remove('asking');afterAnswer=()=>{afterAnswer=null;if(d.choice==='final')showTransition('엔딩','지금까지 키코가 익힌 말과 마지막 선택에 따라 부바에서의 이야기가 결말을 맞는다.',ending);else advance()};
 }
@@ -122,8 +122,9 @@ else if(!covered){title='다 · 서툰 첫인사';lines=[['키코','○.. □×�
 else{title='라 · 터진 별등';lines=[['키코','+⊐..! +⊐..!','고마워요! 고마워요!'],['봄보','•.. ◇..!','가만히 있어요!'],['모루','•.. □☆.. →..','집에 들어가요.'],['키코','﹅.. ⊏..!','좋은 아침이에요.']];}
 $('endTitle').textContent=title;
 $('endText').innerHTML=lines.map(([speaker,bubba,ko])=>'<div class="endingLine"><strong class="endingSpeaker">'+speaker+'</strong><span class="bubba">'+bubba+'</span><span class="ko">'+ko+'</span></div>').join('');
-$('ending').classList.remove('hidden');sound('drop')}
+ $('ending').classList.remove('hidden');sound(good?'Inventory_Bingo':'Enhance_Fail')}
 $('dialog').addEventListener('click',e=>{enterFullscreen();startMusic();if(!$('choices').classList.contains('hidden'))return;if(e.target.closest('button'))return;if(typing){finishTyping();return}if(afterAnswer){afterAnswer();return}advance()});
 $('restart').onclick=()=>{enterFullscreen();i=-1;score=0;covered=false;inv='비어 있음';$('ending').classList.add('hidden');$('sceneLabel').textContent='﹅..';$('stage').style.backgroundImage="url('assets/foreground.png')";$('stage').classList.remove('asking');advance()};
-advance();
+$('titleScreen').addEventListener('click',()=>{enterFullscreen();startMusic();$('titleScreen').classList.add('hidden');i=0;render();sound('UI_Click')});
+$('titleScreen').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('titleScreen').click()}});
 </script></body></html>
