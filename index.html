@@ -11,7 +11,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;padding:16px;background:#152039
 .block{position:absolute;top:26.27%;width:24.26%;height:63.39%;z-index:1;background:var(--gray);border:3px solid #b9b9b9;border-radius:44% 44% 8% 8%;display:flex;align-items:flex-start;justify-content:center;padding-top:12%;color:#20242a;font-size:clamp(12px,1.62vw,18px);box-shadow:0 4px 14px #17243a24}
 .block:before{content:"";position:absolute;left:50%;top:-10%;transform:translateX(-50%);width:33%;aspect-ratio:1;background:var(--gray);border:3px solid #b9b9b9;border-radius:50%}
 .block.left{left:11.46%}.block.right{left:65.44%}.block.center{left:37.85%}.block.hidden{display:none}.tag{display:none}
-.item{position:absolute;right:3.13%;top:6.1%;z-index:3;padding:1.3% 1.8%;border-radius:12px;background:var(--paper);color:var(--blue);font-size:clamp(11px,1.44vw,16px);box-shadow:0 3px 10px #143c7030}
+.musicToggle{position:absolute;right:3.13%;top:6.1%;z-index:3;padding:1.3% 1.8%;border:0;border-radius:12px;background:var(--paper);color:var(--blue);font-family:inherit;font-size:clamp(11px,1.44vw,16px);box-shadow:0 3px 10px #143c7030;cursor:pointer}.musicToggle[aria-pressed=true]{background:#1e64ce;color:#f9f1f9;outline:1px solid #f9f1f9}
 .dialog{position:absolute;z-index:2;left:3.13%;right:3.13%;bottom:5.93%;height:25.42%;padding:2.15%;background:var(--blue);border:0;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;gap:5px}
 .dialog-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;max-width:66%;padding-right:3%}
 .speaker{color:var(--speaker);font-size:clamp(12px,1.62vw,18px);line-height:1.35}
@@ -32,24 +32,25 @@ body{margin:0;min-height:100vh;min-height:100dvh;padding:16px;background:#152039
 .titleCard{background:var(--blue);padding:34px 48px;border:1px solid #fff9;border-radius:16px;color:var(--paper)}
 .titleCard h1{margin:0 0 8px;font-size:42px}.titleCard p{color:#e5ecf7}
 .ending{position:absolute;z-index:5;inset:0;background:#11213be6;display:grid;place-items:center;text-align:center;padding:3%;overflow-y:auto;overscroll-behavior:contain}
-.ending article{width:min(760px,94%);max-height:94%;overflow-y:auto;background:var(--blue);padding:clamp(18px,3vw,30px);border:1px solid #fff9;border-radius:14px;color:var(--paper)}
-.ending h2{color:var(--paper);font-size:clamp(20px,2.6vw,29px)}
-.endingLine{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;text-align:left;padding:8px 0;border-bottom:1px solid #ffffff45}
-.endingLine:last-child{border:0}.endingLine .bubba{font-size:clamp(16px,1.8vw,20px);line-height:1.45;color:#f2de9f}.endingLine .ko{font-size:clamp(14px,1.6vw,18px);line-height:1.5;color:var(--paper)}
-.ending .next{margin:20px auto 0}
-@media(max-width:700px){body{padding:8px}.stage{border-radius:8px}.endingLine{grid-template-columns:1fr;gap:2px}.dialog-row{max-width:62%}.dialog .choices{width:31%;right:2%}.item{right:2%;top:2%}.stageLabel{left:2%;top:2%}}
+.ending article{width:min(940px,96%);max-height:98%;overflow:hidden;background:var(--blue);padding:clamp(12px,2vw,20px) clamp(16px,2.5vw,28px);border:1px solid #fff9;border-radius:14px;color:var(--paper)}
+.ending h2{color:var(--paper);font-size:clamp(16px,2vw,23px);margin:0 0 5px}
+.endingLine{display:grid;grid-template-columns:68px 1fr 1.2fr;align-items:center;gap:12px;text-align:left;padding:6px 0;border-bottom:1px solid #ffffff45}
+.endingLine:last-child{border:0}.endingSpeaker{grid-column:1/-1;font-size:clamp(11px,1.25vw,14px);line-height:1.2;color:var(--speaker);font-weight:400;margin-bottom:-7px}.endingLine .bubba{font-size:clamp(13px,1.5vw,17px);line-height:1.3;color:#f2de9f}.endingLine .ko{font-size:clamp(12px,1.35vw,15px);line-height:1.35;color:var(--paper)}
+.ending .next{margin:10px auto 0;padding:8px 16px;font-size:14px}
+@media(max-width:700px){body{padding:8px}.stage{border-radius:8px}.endingLine{grid-template-columns:52px 1fr 1fr;gap:7px;padding:4px 0}.dialog-row{max-width:62%}.dialog .choices{width:31%;right:2%}.musicToggle{right:2%;top:2%}.stageLabel{left:2%;top:2%}}
+html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden}html:fullscreen body{padding:0}.game{width:min(1117px,100%,calc((100dvh - 32px)*1.893));margin:auto}html:fullscreen .game{width:min(100vw,calc(100dvh * 1.893));max-height:none}html:fullscreen .stage{border:0;border-radius:0}
 </style></head><body><main class="game">
-<section class="stage" id="stage" style="background-image:url('assets/foreground.png')"><div class="stageLabel" id="sceneLabel">프롤로그 · 도착</div><div class="block left" id="left"><span id="leftName">키코</span><i class="tag"></i></div><div class="block right" id="right"><span id="rightName">모루</span><i class="tag"></i></div><div class="item" id="inventory">🎒 비어 있음</div>
+<section class="stage" id="stage" style="background-image:url('assets/foreground.png')"><div class="stageLabel" id="sceneLabel">프롤로그 · 도착</div><div class="block left" id="left"><span id="leftName">키코</span><i class="tag"></i></div><div class="block right" id="right"><span id="rightName">모루</span><i class="tag"></i></div><button class="musicToggle" id="musicToggle" type="button" aria-pressed="false">♫ 음악 켜기</button>
 <div class="dialog" id="dialog"><div class="dialog-row"><div class="speaker" id="speaker">내레이션</div><div class="text" id="line">키코는 모든 것이 뾰족한 나라 키키에서 왔다.</div></div><div class="hint">눌러서 계속</div><div id="choices" class="choices hidden"></div></div>
 <div class="ending hidden" id="ending"><article><h2 id="endTitle"></h2><div id="endText"></div><button class="next" id="restart">다시 플레이</button></article></div></section></main>
-<audio id="snd"></audio>
+<audio id="snd"></audio><audio id="bgm" src="assets/background-music.m4a" loop preload="metadata"></audio>
 <script>
 const scenes={prologue:'assets/foreground.png',condo:'assets/condo.png',street:'assets/street.png',festival:'assets/festival.png'};
 const lines=[
-{scene:'prologue',label:'프롤로그 · 도착',who:'내레이션',text:'모든 것이 뾰족뾰족한 나라 키키에서 온 키코.'},
+{scene:'prologue',label:'﹅..',who:'내레이션',text:'모든 것이 뾰족뾰족한 나라 키키에서 온 키코.'},
 {scene:'prologue',who:'내레이션',text:'키코는 모든 것이 둥근 낯선 나라 부바에 새롭게 도착했다.'},
 {scene:'prologue',who:'내레이션',text:'낯선 언어와 규칙 속에서, 키코는 이곳에 적응할 수 있을까?'},
-{scene:'condo',label:'첫째 날 · 콘도 / 아침',who:'키코',text:'﹅.. ⊏..!'},
+{scene:'condo',label:'첫째 날 · ﹅..',who:'키코',text:'﹅.. ⊏..!'},
 {scene:'condo',who:'모루',text:'﹅.. ⊏..!'},
 {scene:'condo',who:'모루',text:'•.. △.. ⊏..'},
 {scene:'condo',who:'주민',text:'○.. △.. ⊐..'},
@@ -59,7 +60,7 @@ const lines=[
 {choice:2,scene:'condo',who:'키코',prompt:'○.. □☆△.. ⊐..',opts:['○.. □☆△.. ⊐..','○.. □☆△.. ⊏..'],correct:0,ok:'□☆△.. •☆△..',bad:'×⊏.. •.. ⊐..'},
 {scene:'condo',who:'모루',text:'■∭.. ﹅.. □‘.. →..'},
 {scene:'condo',who:'모루',text:'﹆.. ⊏..'},
-{scene:'street',label:'둘째 날 · 시내 / 낮',who:'봄보',text:'•.. ◇..!'},
+{scene:'street',label:'둘째 날 · ﹅..',who:'봄보',text:'•.. ◇..!'},
 {scene:'street',who:'손님',text:'○.. ○☆△.. ⊏..'},
 {scene:'street',who:'봄보',text:'•.. △.. ⊐..'},
 {scene:'street',who:'누누',text:'⊙..! □×☆▽..!'},
@@ -68,7 +69,7 @@ const lines=[
 {choice:4,scene:'street',who:'키코',prompt:'•.. ◇..!',opts:['•.. ◇..!','+↔..!'],correct:0,ok:'+⊙..!',bad:'×↔..!'},
 {scene:'street',who:'누누',text:'•.. ■∭.. ﹆.. ◆■.. →..?'},
 {scene:'street',who:'키코',text:'○.. →∭..'},
-{scene:'festival',label:'셋째 날 · 축제 / 밤',who:'주민',text:'○.. •.. ↔..'},
+{scene:'festival',label:'셋째 날 · ﹆..',who:'주민',text:'○.. •.. ↔..'},
 {scene:'festival',who:'누누',text:'×↔..!'},
 {scene:'festival',who:'주민',text:'○.. □☆▽..'},
 {choice:5,scene:'festival',who:'키코',prompt:'﹆.. ⊏..',opts:['﹆.. ⊏..','﹅.. ⊏..'],correct:0,ok:'+⊙..! □☆△..? ',bad:'×﹅.. ﹆..'},
@@ -81,21 +82,31 @@ let typingTimer=null,typing=false,fullLine='';
 function finishTyping(){if(typingTimer)clearTimeout(typingTimer);typingTimer=null;typing=false;$('line').textContent=fullLine}
 function typeLine(value){if(typingTimer)clearTimeout(typingTimer);fullLine=String(value);const chars=Array.from(fullLine);$('line').textContent='';typing=true;let n=0;const step=()=>{if(n<chars.length){$('line').textContent+=chars[n++];typingTimer=setTimeout(step,32)}else{typing=false;typingTimer=null}};step()}
 function sound(file){const a=$('snd');a.src='assets/'+file+'.wav';a.currentTime=0;a.play().catch(()=>{})}
+function enterFullscreen(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
+function toggleMusic(){const audio=$('bgm'),button=$('musicToggle');enterFullscreen();if(audio.paused){audio.volume=.48;audio.play().then(()=>{button.textContent='♫ 음악 끄기';button.setAttribute('aria-pressed','true')}).catch(()=>{button.textContent='♫ 음악 켜기';button.setAttribute('aria-pressed','false')})}else{audio.pause();button.textContent='♫ 음악 켜기';button.setAttribute('aria-pressed','false')}}
+$('musicToggle').addEventListener('click',e=>{e.stopPropagation();toggleMusic()});
 function render(){const d=lines[i];if(!d)return; if(d.scene){$('stage').style.backgroundImage='url('+scenes[d.scene]+')';$('sceneLabel').textContent=d.label||$('sceneLabel').textContent}
 $('speaker').textContent=d.who||'키코';typeLine(d.text||d.prompt);
-$('leftName').textContent=d.scene==='prologue'?'키코':(d.who==='키코'?'키코':d.who); $('rightName').textContent=d.who==='키코'?'모루':'키코'; $('left').classList.toggle('hidden',!d.who);$('right').classList.toggle('hidden',!d.who||d.scene==='prologue');$('inventory').classList.toggle('hidden',d.scene==='prologue');
+$('leftName').textContent=d.scene==='prologue'?'키코':(d.who==='키코'?'키코':d.who); $('rightName').textContent=d.who==='키코'?'모루':'키코'; $('left').classList.toggle('hidden',!d.who);$('right').classList.toggle('hidden',!d.who||d.scene==='prologue');
 $('choices').classList.add('hidden');$('stage').classList.toggle('asking',!!d.choice);
 if(d.choice){const c=$('choices');c.innerHTML='';d.opts.forEach((v,n)=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<span class="num">'+(d.choice==='final'?'◆':d.choice+' · '+(n+1))+'</span>'+v;b.onclick=()=>answer(n,d);c.appendChild(b)});c.classList.remove('hidden')}
 
 
 }
 function advance(){if(lock)return;lock=true;setTimeout(()=>lock=false,180);i++;if(i>=lines.length){ending();return}render();sound('click')}
-function answer(n,d){sound('click');const good=d.correct===n;if(d.choice!=='final'&&good)score++;if(d.choice==='final')covered=n===0; if(d.choice===2&&n===0)inv='🔑 열쇠';if(d.choice===3){inv='🏮 별등';sound('pickup')} $('inventory').textContent='🎒 '+inv;
+function answer(n,d){sound('click');const good=d.correct===n;if(d.choice!=='final'&&good)score++;if(d.choice==='final')covered=n===0; 
 $('speaker').textContent='키코';typeLine(d.choice==='final'?d.opts[n]:(good?d.ok:d.bad));
 $('choices').classList.add('hidden');$('stage').classList.remove('asking');afterAnswer=()=>{afterAnswer=null;if(d.choice==='final')ending();else advance()};
 }
-function ending(){const good=score>=3;let title,lines;if(good&&!covered){title='가 · 뾰족한 이웃';lines=[['○.. •.. ↔..!','나 너한테 묶을래!'],['•☆△.. +⊙..!','당신이 준 거, 멋져요.'],['•.. □×☆▽.. ○‘.. ↔▽..','당신은 밖에서 온 사람, 그리고 우리 이웃.'],['+⊐..!','고마워요.']];}else if(good&&covered){title='나 · 둥근 척';lines=[['+⊙..','좋네요.'],['□×☆▽.. □..?','그 밖에서 온 사람은 어디 있어?'],['×⊙..','안 보이네.'],['○.. □☆▽..','저는… 이곳 사람이에요.']];}else if(!covered){title='다 · 서툰 첫인사';lines=[['○.. □×☆▽.. •‘..','저는 밖에서… 여러분…'],['↔.. ↔..','이어져. 이, 어, 져.'],['↔..','이어…져.'],['+⊙..! ■∭.. ○.. ≈∭..!','좋아! 내일 또 알려 줄게.']];}else{title='라 · 터진 별등';lines=[['+⊐..! +⊐..!','고마워요! 고마워요!'],['•.. ◇..!','가만히 있어요!'],['•.. □☆.. →..','집에 들어가요.'],['﹅.. ⊏..!','좋은 아침이에요.']];}$('endTitle').textContent=title;$('endText').innerHTML=lines.map(([b,k])=>'<div class="endingLine"><span class="bubba">'+b+'</span><span class="ko">'+k+'</span></div>').join('');$('ending').classList.remove('hidden');sound('drop')}
-$('dialog').addEventListener('click',e=>{if(e.target.closest('button')||!$('choices').classList.contains('hidden'))return;if(typing){finishTyping();return}if(afterAnswer){afterAnswer();return}advance()});
-$('restart').onclick=()=>{i=-1;score=0;covered=false;inv='비어 있음';$('inventory').textContent='🎒 비어 있음';$('ending').classList.add('hidden');$('sceneLabel').textContent='프롤로그 · 도착';$('stage').style.backgroundImage="url('assets/foreground.png')";$('inventory').classList.add('hidden');$('stage').classList.remove('asking');advance()};
+function ending(){const good=score>=3;let title,lines;
+if(good&&!covered){title='가 · 뾰족한 이웃';lines=[['누누','○.. •.. ↔..!','나 너한테 묶을래!'],['봄보','•☆△.. +⊙..!','당신이 준 거, 멋져요.'],['모루','•.. □×☆▽.. ○‘.. ↔▽..','당신은 밖에서 온 사람, 그리고 우리 이웃.'],['키코','+⊐..!','고마워요.']];}
+else if(good&&covered){title='나 · 둥근 척';lines=[['모루','+⊙..','좋네요.'],['누누','□×☆▽.. □..?','그 밖에서 온 사람은 어디 있어?'],['누누','×⊙..','안 보이네.'],['키코','○.. □☆▽..','저는… 이곳 사람이에요.']];}
+else if(!covered){title='다 · 서툰 첫인사';lines=[['키코','○.. □×☆▽.. •‘..','저는 밖에서… 여러분…'],['누누','↔.. ↔..','이어져. 이, 어, 져.'],['키코','↔..','이어…져.'],['누누','+⊙..! ■∭.. ○.. ≈∭..!','좋아! 내일 또 알려 줄게.']];}
+else{title='라 · 터진 별등';lines=[['키코','+⊐..! +⊐..!','고마워요! 고마워요!'],['봄보','•.. ◇..!','가만히 있어요!'],['모루','•.. □☆.. →..','집에 들어가요.'],['키코','﹅.. ⊏..!','좋은 아침이에요.']];}
+$('endTitle').textContent=title;
+$('endText').innerHTML=lines.map(([speaker,bubba,ko])=>'<div class="endingLine"><strong class="endingSpeaker">'+speaker+'</strong><span class="bubba">'+bubba+'</span><span class="ko">'+ko+'</span></div>').join('');
+$('ending').classList.remove('hidden');sound('drop')}
+$('dialog').addEventListener('click',e=>{enterFullscreen();if(e.target.closest('button')||!$('choices').classList.contains('hidden'))return;if(typing){finishTyping();return}if(afterAnswer){afterAnswer();return}advance()});
+$('restart').onclick=()=>{enterFullscreen();i=-1;score=0;covered=false;inv='비어 있음';$('musicToggle').textContent='♫ 음악 켜기';$('musicToggle').setAttribute('aria-pressed','false');$('bgm').pause();$('ending').classList.add('hidden');$('sceneLabel').textContent='﹅..';$('stage').style.backgroundImage="url('assets/foreground.png')";$('stage').classList.remove('asking');advance()};
 advance();
 </script></body></html>
