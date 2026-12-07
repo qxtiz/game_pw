@@ -95,7 +95,7 @@ function toggleMusic(){const audio=$('bgm');enterFullscreen();musicStarted=true;
 $('musicToggle').addEventListener('click',e=>{e.stopPropagation();toggleMusic()});
 function render(){const d=lines[i];if(!d)return; if(d.scene){$('stage').style.backgroundImage='url('+scenes[d.scene]+')';$('sceneLabel').textContent=d.label||$('sceneLabel').textContent}
 $('speaker').textContent=d.who||'';$('speaker').classList.toggle('hidden',!d.who);typeLine(d.text||d.prompt);
-$('leftName').textContent=d.scene==='prologue'?'키코':(d.who==='키코'?'키코':d.who); $('rightName').textContent=d.who==='키코'?'모루':'키코'; $('left').classList.toggle('hidden',!d.who);$('right').classList.toggle('hidden',!d.who||d.scene==='prologue');
+$('leftName').textContent=d.scene==='prologue'?'키코':(d.who==='키코'?'키코':d.who); $('rightName').textContent=d.who==='키코'?'모루':'키코'; $('left').classList.toggle('hidden',d.scene!=='prologue'&&!d.who);$('right').classList.toggle('hidden',!d.who||d.scene==='prologue');
 $('choices').classList.add('hidden');$('stage').classList.toggle('asking',!!d.choice);
 if(d.choice){const c=$('choices');c.innerHTML='';d.opts.forEach((v,n)=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<span class="num">'+(d.choice==='final'?'◆':d.choice+' · '+(n+1))+'</span>'+v;b.onclick=()=>answer(n,d);c.appendChild(b)});c.classList.remove('hidden')}
 
