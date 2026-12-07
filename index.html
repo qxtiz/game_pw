@@ -69,18 +69,7 @@ $('speaker').textContent=d.choice==='final'?'Kiko':'Kiko';$('line').textContent=
 $('choices').classList.add('hidden');$('next').classList.remove('hidden');$('next').textContent='계속';$('progress').textContent=(good?'UNDERSTOOD':'LEARNING')+' · '+score+'/5';
 $('next').onclick=()=>{if(d.choice==='final'){ending()}else advance()};
 }
-function ending(){const good=score>=3;let title,text;if(good&&!covered){title='A · □×☆▽.. ↔▽..';text='○.. •.. ↔..!
-•☆△.. +⊙..!
-•.. □×☆▽.. ○‘.. ↔▽..
-+⊐..!';}else if(good&&covered){title='B · ○.. □☆▽..';text='□×☆▽.. □..?
-×⊙..
-○.. □☆▽..';}else if(!covered){title='C · ↔.. ↔..';text='○.. □×☆▽.. •‘..
-↔.. ↔..
-+⊙..! ■∭.. ○.. ≈∭..!';}else{title='D · ×↔..!';text='+⊐..! +⊐..!
-•.. ◇..!
-•.. □☆.. →..
-﹅.. ⊏..!';}
-$('endTitle').textContent=title;$('endText').textContent=text;$('ending').classList.remove('hidden');$('progress').textContent='THE END · SCORE '+score+'/5';sound('drop')}
+function ending(){const good=score>=3;let title,text;if(good&&!covered){title='A · □×☆▽.. ↔▽..';text=['○.. •.. ↔..!','•☆△.. +⊙..!','•.. □×☆▽.. ○‘.. ↔▽..','+⊐..!'].join('\n');}else if(good&&covered){title='B · ○.. □☆▽..';text=['□×☆▽.. □..?','×⊙..','○.. □☆▽..'].join('\n');}else if(!covered){title='C · ↔.. ↔..';text=['○.. □×☆▽.. •‘..','↔.. ↔..','+⊙..! ■∭.. ○.. ≈∭..!'].join('\n');}else{title='D · ×↔..!';text=['+⊐..! +⊐..!','•.. ◇..!','•.. □☆.. →..','﹅.. ⊏..!'].join('\n');}$('endTitle').textContent=title;$('endText').textContent=text;$('ending').classList.remove('hidden');$('progress').textContent='THE END · SCORE '+score+'/5';sound('drop')}
 $('next').onclick=advance;$('stage').addEventListener('click',e=>{if(e.target.closest('button')||!$('choices').classList.contains('hidden'))return;advance()});
 $('start').onclick=()=>{$('title').classList.add('hidden');advance()};
 $('restart').onclick=()=>{i=-1;score=0;covered=false;inv='Empty';$('inventory').textContent='🎒 Empty';$('ending').classList.add('hidden');$('sceneLabel').textContent='PROLOGUE · MORNING';advance()};
