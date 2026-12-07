@@ -82,8 +82,11 @@ let typingTimer=null,typing=false,fullLine='';
 function finishTyping(){if(typingTimer)clearTimeout(typingTimer);typingTimer=null;typing=false;$('line').textContent=fullLine}
 function typeLine(value){if(typingTimer)clearTimeout(typingTimer);fullLine=String(value);const chars=Array.from(fullLine);$('line').textContent='';typing=true;let n=0;const step=()=>{if(n<chars.length){$('line').textContent+=chars[n++];typingTimer=setTimeout(step,32)}else{typing=false;typingTimer=null}};step()}
 function sound(file){const a=$('snd');a.src='assets/'+file+'.wav';a.currentTime=0;a.play().catch(()=>{})}
+let musicStarted=false;
 function enterFullscreen(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
-function toggleMusic(){const audio=$('bgm'),button=$('musicToggle');enterFullscreen();if(audio.paused){audio.volume=.48;audio.play().then(()=>{button.textContent='♫ 음악 끄기';button.setAttribute('aria-pressed','true')}).catch(()=>{button.textContent='♫ 음악 켜기';button.setAttribute('aria-pressed','false')})}else{audio.pause();button.textContent='♫ 음악 켜기';button.setAttribute('aria-pressed','false')}}
+function setMusicButton(on){const button=$('musicToggle');button.textContent=on?'♫ 음악 끄기':'♫ 음악 켜기';button.setAttribute('aria-pressed',String(on))}
+function startMusic(){if(musicStarted)return;musicStarted=true;const audio=$('bgm');audio.volume=.48;audio.play().then(()=>setMusicButton(true)).catch(()=>{musicStarted=false;setMusicButton(false)})}
+function toggleMusic(){const audio=$('bgm');enterFullscreen();musicStarted=true;if(audio.paused){audio.volume=.48;audio.play().then(()=>setMusicButton(true)).catch(()=>setMusicButton(false))}else{audio.pause();setMusicButton(false)}}
 $('musicToggle').addEventListener('click',e=>{e.stopPropagation();toggleMusic()});
 function render(){const d=lines[i];if(!d)return; if(d.scene){$('stage').style.backgroundImage='url('+scenes[d.scene]+')';$('sceneLabel').textContent=d.label||$('sceneLabel').textContent}
 $('speaker').textContent=d.who||'키코';typeLine(d.text||d.prompt);
@@ -106,7 +109,7 @@ else{title='라 · 터진 별등';lines=[['키코','+⊐..! +⊐..!','고마워�
 $('endTitle').textContent=title;
 $('endText').innerHTML=lines.map(([speaker,bubba,ko])=>'<div class="endingLine"><strong class="endingSpeaker">'+speaker+'</strong><span class="bubba">'+bubba+'</span><span class="ko">'+ko+'</span></div>').join('');
 $('ending').classList.remove('hidden');sound('drop')}
-$('dialog').addEventListener('click',e=>{enterFullscreen();if(e.target.closest('button')||!$('choices').classList.contains('hidden'))return;if(typing){finishTyping();return}if(afterAnswer){afterAnswer();return}advance()});
-$('restart').onclick=()=>{enterFullscreen();i=-1;score=0;covered=false;inv='비어 있음';$('musicToggle').textContent='♫ 음악 켜기';$('musicToggle').setAttribute('aria-pressed','false');$('bgm').pause();$('ending').classList.add('hidden');$('sceneLabel').textContent='﹅..';$('stage').style.backgroundImage="url('assets/foreground.png')";$('stage').classList.remove('asking');advance()};
+$('dialog').addEventListener('click',e=>{enterFullscreen();startMusic();if(e.target.closest('button')||!$('choices').classList.contains('hidden'))return;if(typing){finishTyping();return}if(afterAnswer){afterAnswer();return}advance()});
+$('restart').onclick=()=>{enterFullscreen();i=-1;score=0;covered=false;inv='비어 있음';$('ending').classList.add('hidden');$('sceneLabel').textContent='﹅..';$('stage').style.backgroundImage="url('assets/foreground.png')";$('stage').classList.remove('asking');advance()};
 advance();
 </script></body></html>
