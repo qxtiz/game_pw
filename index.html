@@ -12,10 +12,10 @@ body{margin:0;min-height:100vh;min-height:100dvh;padding:16px;background:#152039
 .block:before{content:"";position:absolute;left:50%;top:-10%;transform:translateX(-50%);width:33%;aspect-ratio:1;background:var(--gray);border:3px solid #b9b9b9;border-radius:50%}
 .block.left{left:11.46%}.block.right{left:65.44%}.block.center{left:37.85%}.block.hidden{display:none}.tag{display:none}
 .musicToggle{position:absolute;right:3.13%;top:6.1%;z-index:3;padding:1.3% 1.8%;border:0;border-radius:12px;background:var(--paper);color:var(--blue);font-family:inherit;font-size:clamp(11px,1.44vw,16px);box-shadow:0 3px 10px #143c7030;cursor:pointer}.musicToggle[aria-pressed=true]{background:#1e64ce;color:#f9f1f9;outline:1px solid #f9f1f9}
-.dialog{position:absolute;z-index:2;left:3.13%;right:3.13%;bottom:5.93%;height:25.42%;padding:2.15%;background:var(--blue);border:0;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;gap:5px}
+.dialog{position:absolute;z-index:2;left:3.13%;right:3.13%;bottom:5.93%;height:33%;padding:2.15%;background:var(--blue);border:0;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;gap:5px}
 .dialog-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;max-width:66%;padding-right:3%}
 .speaker{color:var(--speaker);font-size:clamp(12px,1.62vw,18px);line-height:1.35}
-.text{font-size:clamp(15px,1.62vw,18px);line-height:1.45;color:var(--paper);overflow-wrap:anywhere}.narration{color:#d9ecff;font-size:clamp(11px,1.25vw,14px);line-height:1.35;overflow-wrap:anywhere}.dialog-row{gap:3px}
+.text{font-size:clamp(30px,3.24vw,36px);line-height:1.35;color:var(--paper);overflow-wrap:anywhere}.narration{color:#d9ecff;font-size:clamp(11px,1.25vw,14px);line-height:1.35;overflow-wrap:anywhere}.dialog-row{gap:3px}
 .hint{position:absolute;right:2.3%;bottom:18%;font-size:clamp(11px,1.3vw,15px);color:var(--paper);opacity:.95}
 .hint:after{content:"⌄";display:inline-block;margin-left:10px;font-family:system-ui,sans-serif;font-size:32px;line-height:.6;vertical-align:middle}
 .dialog .choices{position:absolute;top:13.33%;right:2.3%;width:26.84%;display:flex;flex-direction:column;gap:clamp(5px,1.08vw,12px);margin:0}
@@ -38,7 +38,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;padding:16px;background:#152039
 .ending article{width:min(940px,96%);max-height:98%;overflow:hidden;background:var(--blue);padding:clamp(12px,2vw,20px) clamp(16px,2.5vw,28px);border:1px solid #fff9;border-radius:14px;color:var(--paper)}
 .ending h2{color:var(--paper);font-size:clamp(16px,2vw,23px);margin:0 0 5px}
 .endingLine{display:grid;grid-template-columns:68px 1fr 1.2fr;align-items:center;gap:12px;text-align:left;padding:6px 0;border-bottom:1px solid #ffffff45}
-.endingLine:last-child{border:0}.endingSpeaker{grid-column:1/-1;font-size:clamp(11px,1.25vw,14px);line-height:1.2;color:var(--speaker);font-weight:400;margin-bottom:-7px}.endingLine .bubba{font-size:clamp(13px,1.5vw,17px);line-height:1.3;color:#f2de9f}.endingLine .ko{font-size:clamp(12px,1.35vw,15px);line-height:1.35;color:var(--paper)}
+.endingLine:last-child{border:0}.endingSpeaker{grid-column:1/-1;font-size:clamp(11px,1.25vw,14px);line-height:1.2;color:var(--speaker);font-weight:400;margin-bottom:-7px}.endingLine .bubba{font-size:clamp(26px,3vw,34px);line-height:1.25;color:#f2de9f}.endingLine .ko{font-size:clamp(24px,2.7vw,30px);line-height:1.3;color:var(--paper)}
 .ending .next{margin:10px auto 0;padding:8px 16px;font-size:14px}
 @media(max-width:700px){body{padding:8px}.stage{border-radius:8px}.endingLine{grid-template-columns:52px 1fr 1fr;gap:7px;padding:4px 0}.dialog-row{max-width:62%}.dialog .choices{width:31%;right:2%}.musicToggle{right:2%;top:2%}.stageLabel{left:2%;top:2%}}
 html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden}html:fullscreen body{padding:0}.game{width:min(1117px,100%,calc((100dvh - 32px)*1.893));margin:auto}html:fullscreen .game{width:min(100vw,calc(100dvh * 1.893));max-height:none}html:fullscreen .stage{border:0;border-radius:0}
