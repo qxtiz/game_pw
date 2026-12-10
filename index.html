@@ -40,11 +40,10 @@ body{margin:0;min-height:100vh;min-height:100dvh;padding:16px;background:#152039
 @keyframes endingReveal{from{opacity:.4;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
 .ending article{position:absolute;left:0;right:0;bottom:0;width:100%;max-height:56%;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,transparent 0%,#10203bdc 11%,#10203bf5 100%);padding:2.4% 5% 1.5%;color:var(--paper)}
 .ending h2{color:#f2de9f;font-size:clamp(17px,2.1vw,25px);margin:0 0 4px;text-shadow:0 2px 8px #10203b}
-.endingLine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;gap:12px;text-align:left;padding:5px 0;border-bottom:1px solid #ffffff35}
-.endingLine:last-child{border:0}.endingSpeaker{grid-column:1/-1;font-size:clamp(11px,1.25vw,14px);line-height:1.2;color:#a8d9ff;font-weight:400;margin:0 0 1px}.endingLine .bubba,.endingLine .ko{min-width:0;overflow-wrap:anywhere}.endingLine .bubba{font-size:clamp(19px,2.25vw,27px);line-height:1.25;color:#f2de9f}.endingLine .ko{font-size:clamp(18px,2vw,24px);line-height:1.3;color:var(--paper)}
+.endingDesc{max-width:900px;margin:0 auto;color:var(--paper);font-size:clamp(16px,2vw,23px);line-height:1.55;text-shadow:0 2px 8px #10203b;overflow-wrap:anywhere}
 .ending .next{margin:7px auto 0;padding:7px 15px;font-size:13px}
-@media(max-width:700px){.ending article{max-height:64%;padding:3% 4% 2%}.endingLine{gap:6px;padding:4px 0}.endingLine .bubba{font-size:clamp(16px,3.5vw,21px)}.endingLine .ko{font-size:clamp(15px,3.2vw,20px)}}
-@media(max-width:700px){body{padding:8px}.stage{border-radius:8px}.endingLine{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:7px 0}.dialog-row{max-width:62%}.dialog .choices{width:31%;right:2%}.musicToggle{right:2%;top:2%}.stageLabel{left:2%;top:2%}}
+@media(max-width:700px){.ending article{max-height:45%;padding:4% 5% 3%}.endingDesc{font-size:clamp(14px,3.7vw,18px);line-height:1.45}}
+@media(max-width:700px){body{padding:8px}.stage{border-radius:8px}.dialog-row{max-width:62%}.dialog .choices{width:31%;right:2%}.musicToggle{right:2%;top:2%}.stageLabel{left:2%;top:2%}}
 html:fullscreen,html:fullscreen body{width:100%;height:100%;overflow:hidden}html:fullscreen body{padding:0}.game{width:min(1117px,100%,calc((100dvh - 32px)*1.893));margin:auto}html:fullscreen .game{width:min(100vw,calc(100dvh * 1.893));max-height:none}html:fullscreen .stage{border:0;border-radius:0}
 </style></head><body><main class="game">
 <section class="stage" id="stage" style="background-image:url('assets/foreground.png')"><div class="stageLabel" id="sceneLabel">﹅..</div><div class="block left" id="left"><img class="portrait hidden" id="leftPortrait" alt=""><span class="characterName" id="leftName">키코</span><i class="tag"></i></div><div class="block right hidden" id="right"><img class="portrait hidden" id="rightPortrait" alt=""><span class="characterName" id="rightName">모루</span><i class="tag"></i></div><button class="musicToggle" id="musicToggle" type="button" aria-pressed="false">♫ 음악 켜기</button>
@@ -144,14 +143,11 @@ renderCharacters(d,{good,choice:d.choice});
 $('speaker').textContent='키코';$('speaker').classList.remove('hidden');const responseNarration=d.choice==='final'?(n===0?d.goodNarration:d.badNarration):(good?d.goodNarration:d.badNarration);$('narration').textContent=responseNarration;$('narration').classList.toggle('hidden',!responseNarration);typeLine('… '+(d.choice==='final'?d.opts[n]:(good?d.ok:d.bad)));
  $('choices').classList.add('hidden');$('stage').classList.remove('asking');afterAnswer=()=>{afterAnswer=null;if(d.choice==='final')showTransition('엔딩','',ending);else advance()};
 }
-function ending(){const good=score>=3;let title,lines,art,alt;
-if(good&&!covered){title='가 · 뾰족한 이웃';art='assets/endings/happy.png';alt='키코와 누누가 가시에 별등 끈을 묶는 축제의 밤';lines=[['누누','○.. •.. ↔..!','나 너한테 묶을래!'],['봄보','•☆△.. +⊙..!','당신이 준 거, 멋져요.'],['모루','•.. □×☆▽.. ○‘.. ↔▽..','당신은 밖에서 온 사람, 그리고 우리 이웃.'],['키코','+⊐..!','고마워요.']];}
-else if(good&&covered){title='나 · 둥근 척';art='assets/endings/bittersweet.png';alt='둥근 솜 덮개를 쓴 키코를 군중 속에서 찾는 누누';lines=[['모루','+⊙..','좋네요.'],['누누','□×☆▽.. □..?','그 밖에서 온 사람은 어디 있어?'],['누누','×⊙..','안 보이네.'],['키코','○.. □☆▽..','저는… 이곳 사람이에요.']];}
-else if(!covered){title='다 · 서툰 첫인사';art='assets/endings/awkward.png';alt='광장에 앉아 엉킨 별등 끈을 함께 묶는 키코와 누누';lines=[['키코','○.. □×☆▽.. •‘..','저는 밖에서… 여러분…'],['누누','↔.. ↔..','이어져. 이, 어, 져.'],['키코','↔..','이어…져.'],['누누','+⊙..! ■∭.. ○.. ≈∭..!','좋아! 내일 또 알려 줄게.']];}
-else{title='라 · 터진 별등';art='assets/endings/bad.png';alt='밤 창가에서 축제의 별등을 바라보는 키코';lines=[['키코','+⊐..! +⊐..!','고마워요! 고마워요!'],['봄보','•.. ◇..!','가만히 있어요!'],['모루','•.. □☆.. →..','집에 들어가요.'],['키코','﹅.. ⊏..!','좋은 아침이에요.']];}
-$('endTitle').textContent=title;$('endingArt').src=art;$('endingArt').alt=alt;
-$('endText').innerHTML=lines.map(([speaker,bubba,ko])=>'<div class="endingLine"><strong class="endingSpeaker">'+speaker+'</strong><span class="bubba">'+bubba+'</span><span class="ko">'+ko+'</span></div>').join('');
- $('ending').classList.remove('hidden');sound(good?'Inventory_Bingo':'Enhance_Fail')}
+function ending(){const good=score>=3;let title,description,art,alt;
+if(good&&!covered){title='가 · 뾰족한 이웃';art='assets/endings/ending-happy.png';alt='키코와 부바 이웃들이 별등을 함께 든 축제의 밤';description='누누가 키코의 가시에 별등 끈을 묶는다. 처음으로 끈이 흘러내리지 않고, 키코는 자기 모습 그대로 이곳의 이웃이 된다.';}
+else if(!covered){title='나 · 서툰 첫인사';art='assets/endings/ending-awkward.png';alt='광장에 앉아 별등 끈을 함께 묶는 키코와 누누';description='키코의 말은 아직 서툴고 별등 끈도 엉키지만, 누누는 곁에 앉아 다시 매듭을 알려준다. 두 사람의 내일은 이제 막 시작된다.';}
+else{title='다 · 가려진 밤';art='assets/endings/ending-hidden.png';alt='밤 창가에서 축제를 바라보는 키코';description=good?'키코는 모두와 축제를 마치지만, 둥근 덮개 안에 가시와 마음을 숨긴다. 누누는 군중 속에서 키코를 찾지 못하고 작은 거리감이 남는다.':'별등이 터지고 광장이 조용해진다. 키코는 사과 대신 처음 배운 아침 인사를 되뇌며, 밤 창가에서 축제가 끝나기를 바라본다.';}
+$('endTitle').textContent=title;$('endingArt').src=art;$('endingArt').alt=alt;$('endText').textContent=description;$('ending').classList.remove('hidden');sound(good?'Inventory_Bingo':'Enhance_Fail')}
 $('dialog').addEventListener('click',e=>{enterFullscreen();startMusic();if(!$('choices').classList.contains('hidden'))return;if(e.target.closest('button'))return;if(typing){finishTyping();return}if(afterAnswer){afterAnswer();return}advance()});
 $('restart').onclick=()=>{enterFullscreen();i=-1;score=0;covered=false;inv='비어 있음';$('ending').classList.add('hidden');$('sceneLabel').textContent='﹅..';$('stage').style.backgroundImage="url('assets/foreground.png')";$('stage').classList.remove('asking');advance()};
 $('titleScreen').addEventListener('click',()=>{enterFullscreen();startMusic();$('titleScreen').classList.add('hidden');i=0;render();sound('UI_Click')});
