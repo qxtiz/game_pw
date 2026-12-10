@@ -10,19 +10,19 @@ body{margin:0;min-height:100vh;min-height:100dvh;padding:16px;background:#152039
 .stageLabel{position:absolute;left:3.13%;top:5.93%;z-index:3;padding:1.7% 2.2%;border-radius:12px;background:var(--blue);color:var(--paper);font-size:clamp(12px,1.62vw,18px);line-height:1.25;white-space:nowrap;box-shadow:0 3px 10px #143c7080}
 .block{position:absolute;top:26.27%;width:24.26%;height:63.39%;z-index:1;background:var(--gray);border:3px solid #b9b9b9;border-radius:44% 44% 8% 8%;display:flex;align-items:flex-start;justify-content:center;padding-top:12%;color:#20242a;font-size:clamp(12px,1.62vw,18px);box-shadow:0 4px 14px #17243a24;overflow:visible}
 .block:before{content:"";position:absolute;left:50%;top:-10%;transform:translateX(-50%);width:33%;aspect-ratio:1;background:var(--gray);border:3px solid #b9b9b9;border-radius:50%}
-.block.hasPortrait{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;overflow:hidden}.block.hasPortrait:before{display:none}.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 8px #15203935)}.block.hasPortrait .characterName{display:none}
+.block.hasPortrait{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;overflow:hidden}.block.hasPortrait:before{display:none}.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 8px #15203935)}.block.left.hasPortrait .portrait{transform:scaleX(-1)}.block.hasPortrait .characterName{display:none}
 .block.left{left:11.46%}.block.right{left:65.44%}.block.center{left:37.85%}.block.hidden{display:none}.tag{display:none}
 .musicToggle{position:absolute;right:3.13%;top:6.1%;z-index:3;padding:1.3% 1.8%;border:0;border-radius:12px;background:var(--paper);color:var(--blue);font-family:inherit;font-size:clamp(11px,1.44vw,16px);box-shadow:0 3px 10px #143c7030;cursor:pointer}.musicToggle[aria-pressed=true]{background:#1e64ce;color:#f9f1f9;outline:1px solid #f9f1f9}
-.dialog{position:absolute;z-index:2;left:3.13%;right:3.13%;bottom:5.93%;height:33%;padding:2.15%;background:var(--blue);border:0;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;gap:5px}
-.dialog-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;max-width:66%;padding-right:3%}
-.speaker{color:var(--speaker);font-size:clamp(12px,1.62vw,18px);line-height:1.35}
-.text{font-size:clamp(30px,3.24vw,36px);line-height:1.35;color:var(--paper);overflow-wrap:anywhere}.narration{color:#d9ecff;font-size:clamp(11px,1.25vw,14px);line-height:1.35;overflow-wrap:anywhere}.dialog-row{gap:3px}
-.hint{position:absolute;right:2.3%;bottom:18%;font-size:clamp(11px,1.3vw,15px);color:var(--paper);opacity:.95}
-.hint:after{content:"⌄";display:inline-block;margin-left:10px;font-family:system-ui,sans-serif;font-size:32px;line-height:.6;vertical-align:middle}
-.dialog .choices{position:absolute;top:13.33%;right:2.3%;width:26.84%;display:flex;flex-direction:column;gap:clamp(5px,1.08vw,12px);margin:0}
+.dialog{position:absolute;z-index:2;left:3.13%;right:3.13%;bottom:5.93%;height:16.5%;min-height:78px;padding:1% 1.5%;background:var(--blue);border:0;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;overflow-y:auto}
+.dialog-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;max-width:66%;padding-right:3%}
+.speaker{color:var(--speaker);font-size:clamp(9px,1.08vw,12px);line-height:1.25}
+.text{font-size:clamp(15px,1.62vw,18px);line-height:1.25;color:var(--paper);overflow-wrap:anywhere}.narration{color:#d9ecff;font-size:clamp(9px,1vw,11px);line-height:1.25;overflow-wrap:anywhere}
+.hint{position:absolute;right:2.3%;bottom:10%;font-size:clamp(9px,1vw,11px);color:var(--paper);opacity:.95}
+.hint:after{content:"⌄";display:inline-block;margin-left:7px;font-family:system-ui,sans-serif;font-size:20px;line-height:.6;vertical-align:middle}
+.dialog .choices{position:absolute;top:8%;right:2.3%;width:26.84%;display:flex;flex-direction:column;gap:4px;margin:0}
 .choices.hidden{display:none!important}
-.choice,.next,.start{font-family:inherit;border:0;color:var(--blue);background:var(--paper);border-radius:12px;padding:clamp(8px,1.15vw,13px) clamp(9px,1.4vw,16px);text-align:left;font-size:clamp(12px,1.62vw,18px);line-height:1.4;cursor:pointer;transition:background .15s,transform .15s;box-shadow:0 2px 8px #17365c30}
-.choice{min-height:clamp(38px,4.39vw,49px);background:var(--speaker);color:#17365c}
+.choice,.next,.start{font-family:inherit;border:0;color:var(--blue);background:var(--paper);border-radius:9px;padding:4px 8px;text-align:left;font-size:clamp(10px,1.08vw,12px);line-height:1.25;cursor:pointer;transition:background .15s,transform .15s;box-shadow:0 2px 8px #17365c30}
+.choice{min-height:clamp(25px,2.6vw,31px);background:var(--speaker);color:#17365c}
 .choice:hover,.choice:focus-visible{background:var(--paper);color:var(--blue);transform:translateY(-1px)}
 .next:hover,.start:hover{background:#fff;transform:translateY(-1px)}
 .stage.asking .hint{display:none}
@@ -34,7 +34,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;padding:16px;background:#152039
 .titleScreen{position:absolute;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.5vw,32px);padding:8%;text-align:center;background:var(--blue);cursor:pointer}
 .titleLogo{display:block;width:min(82%,800px);height:auto;max-height:58%;object-fit:contain;filter:brightness(0) invert(1)}
 .titleStartText{margin:0;color:var(--paper);font-size:clamp(14px,1.8vw,20px);line-height:1.5}
-.transitionScreen{position:absolute;z-index:6;inset:0;background:var(--blue);display:grid;place-items:center;text-align:center;padding:8%;cursor:pointer}.transitionCard{width:min(800px,94%);margin:auto}.transitionTitle{margin:0 0 16px;color:var(--paper);font-size:clamp(22px,3vw,34px);line-height:1.35}.transitionText{margin:0;color:var(--speaker);font-size:clamp(14px,1.8vw,20px);line-height:1.7}.transitionHint{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--paper);font-size:clamp(12px,1.4vw,16px)}.transitionHint:after{content:'⌄';display:inline-block;margin-left:12px;font:32px/0.6 system-ui,sans-serif;vertical-align:middle}
+.transitionScreen{position:absolute;z-index:6;inset:0;background:var(--blue);display:grid;place-items:center;text-align:center;padding:8%;cursor:pointer}.transitionCard{width:min(800px,94%);margin:auto}.transitionTitle{margin:0 0 16px;color:var(--paper);font-size:clamp(22px,3vw,34px);line-height:1.35}.transitionText{margin:0;color:var(--speaker);font-size:clamp(14px,1.8vw,20px);line-height:1.7}.transitionText:empty{display:none}.transitionHint{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--paper);font-size:clamp(12px,1.4vw,16px)}.transitionHint:after{content:'⌄';display:inline-block;margin-left:12px;font:32px/0.6 system-ui,sans-serif;vertical-align:middle}
 .ending{position:absolute;z-index:5;inset:0;background:#11213be6;display:grid;place-items:center;text-align:center;padding:3%;overflow-y:auto;overscroll-behavior:contain}
 .ending article{width:min(940px,96%);max-height:98%;overflow-y:auto;overscroll-behavior:contain;background:var(--blue);padding:clamp(12px,2vw,20px) clamp(16px,2.5vw,28px);border:1px solid #fff9;border-radius:14px;color:var(--paper)}
 .ending h2{color:var(--paper);font-size:clamp(16px,2vw,23px);margin:0 0 5px}
@@ -95,7 +95,7 @@ const block=$(side),img=$(side+'Portrait'),label=$(side+'Name'),faces=characterA
 block.classList.toggle('hasPortrait',!!faces);img.classList.toggle('hidden',!faces);label.textContent=name||'';
 if(faces){const src='assets/characters/'+(faces[emotion]||faces['평소']);if(img.getAttribute('src')!==src)img.src=src;img.alt=name+' '+emotion}
 }
-function scenePartner(d,reaction=null){if(d.scene==='prologue')return null;if(d.who==='키코'){if(d.scene==='condo')return'모루';if(d.scene==='street'){if(reaction&&reaction.choice===4&&!reaction.good)return'봄보';return d.choice===4?'누누':'봄보'}return'모루'}return'키코'}
+function scenePartner(d,reaction=null){if(d.scene==='prologue')return null;if(d.who==='키코'){if(d.scene==='condo')return'모루';if(d.scene==='street'){if(reaction&&reaction.choice===4&&!reaction.good)return'봄보';return d.choice===4?'누누':'봄보'}return'모루'}return null}
 function faceFor(name,d,reaction){
 if(reaction){const good=reaction.good,choice=reaction.choice;if(name==='키코')return good?(choice===1||choice===5?'인사':'안도'):'긴장';if(name==='모루')return good?'웃음':'머쓱';if(name==='누누')return good?'웃음':'놀람';if(name==='봄보')return good?'평소':'머쓱'}
 if(name==='키코'){if(d.text&&d.text.includes('긴장'))return'긴장';if(d.text&&d.text.startsWith('…﹅'))return'인사';if(d.choice===1||d.choice===5)return'인사';if(d.choice&&d.choice!=='final')return'긴장';if(d.text&&d.text.includes('고마워'))return'안도';return'평소'}
@@ -104,11 +104,9 @@ if(name==='누누'){if(d.choice===4)return'평소';if(d.text&&d.text.startsWith(
 if(name==='봄보')return d.choice===3?'평소':'평소';return'평소'
 }
 function renderCharacters(d,reaction=null){
-const speaker=d.scene==='prologue'?'키코':(d.who||'');
-let partner=scenePartner(d);
-if(reaction){partner=scenePartner({...d,who:'키코'},reaction);setPortrait('left', '키코',faceFor('키코',d,reaction));if(partner){setPortrait('right',partner,faceFor(partner,d,reaction));$('right').classList.remove('hidden')}else $('right').classList.add('hidden');return}
-setPortrait('left',speaker,faceFor(speaker,d));$('left').classList.toggle('hidden',d.scene!=='prologue'&&!speaker);
-if(partner){setPortrait('right',partner,faceFor(partner,d,null,true));$('right').classList.remove('hidden')}else $('right').classList.add('hidden');
+const leftCharacter=reaction?scenePartner({...d,who:'키코'},reaction):(d.who&&d.who!=='키코'&&characterArt[d.who]?d.who:scenePartner(d));
+if(leftCharacter){setPortrait('left',leftCharacter,faceFor(leftCharacter,d,reaction));$('left').classList.remove('hidden')}else $('left').classList.add('hidden');
+setPortrait('right','키코',faceFor('키코',d,reaction));$('right').classList.remove('hidden');
 }
 let typingTimer=null,typing=false,fullLine='';
 function finishTyping(){if(typingTimer)clearTimeout(typingTimer);typingTimer=null;typing=false;$('line').textContent=fullLine}
@@ -141,7 +139,7 @@ i=nextIndex;if(i>=lines.length){ending();return}render();sound('UI_Click')}
 function answer(n,d){sound('UI_Click');const good=d.correct===n;if(d.choice!=='final'&&good)score++;if(d.choice===2)sound('Inventory_Metal_PickUp');if(d.choice===3)sound('Inventory_Wood_Drop');if(d.choice==='final')covered=n===0;
 renderCharacters(d,{good,choice:d.choice});
 $('speaker').textContent='키코';$('speaker').classList.remove('hidden');const responseNarration=d.choice==='final'?(n===0?d.goodNarration:d.badNarration):(good?d.goodNarration:d.badNarration);$('narration').textContent=responseNarration;$('narration').classList.toggle('hidden',!responseNarration);typeLine('… '+(d.choice==='final'?d.opts[n]:(good?d.ok:d.bad)));
-$('choices').classList.add('hidden');$('stage').classList.remove('asking');afterAnswer=()=>{afterAnswer=null;if(d.choice==='final')showTransition('엔딩','지금까지 키코가 익힌 말과 마지막 선택에 따라 부바에서의 이야기가 결말을 맞는다.',ending);else advance()};
+ $('choices').classList.add('hidden');$('stage').classList.remove('asking');afterAnswer=()=>{afterAnswer=null;if(d.choice==='final')showTransition('엔딩','',ending);else advance()};
 }
 function ending(){const good=score>=3;let title,lines;
 if(good&&!covered){title='가 · 뾰족한 이웃';lines=[['누누','○.. •.. ↔..!','나 너한테 묶을래!'],['봄보','•☆△.. +⊙..!','당신이 준 거, 멋져요.'],['모루','•.. □×☆▽.. ○‘.. ↔▽..','당신은 밖에서 온 사람, 그리고 우리 이웃.'],['키코','+⊐..!','고마워요.']];}
